@@ -137,6 +137,11 @@
 /cfg/php-startup-8.3/*.sh
 /cfg/php-startup-8.4/*.sh
 
+# Ignore Composer home contents (global packages, cache, auth.json)
+/cfg/composer-*/*
+!/cfg/composer-*/.keepme
+!/cfg/composer-*/README.md
+
 # Ignore custom Varnish configs
 /cfg/varnish-4/*.vcl
 /cfg/varnish-5/*.vcl

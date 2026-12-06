@@ -220,6 +220,10 @@ services:
       # Mount devilbox user-defined bash config
       - ${DEVILBOX_PATH}/bash:/etc/bashrc-devilbox.d:rw${MOUNT_OPTIONS}
 
+      # Mount Composer home directory (per PHP version), so that packages
+      # installed via 'composer global require' survive container re-creation
+      - ${DEVILBOX_PATH}/cfg/composer-${PHP_SERVER}:/home/devilbox/.composer:rw${MOUNT_OPTIONS}
+
       # Mount devilbox user-defined supervisord config
       - ${DEVILBOX_PATH}/supervisor:/etc/supervisor/custom.d:rw${MOUNT_OPTIONS}
 
