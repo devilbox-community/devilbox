@@ -5,6 +5,9 @@ Make sure to have a look at [UPDATING.md](https://github.com/cytopia/devilbox/bl
 
 ## Unreleased
 
+### Fixed
+- Packages installed via `composer global require` (e.g. `laravel/installer`) are lost after re-creating the PHP container. Composer home (`/home/devilbox/.composer`) is now mounted from `cfg/composer-X.Y/`
+
 
 ## Release v3.0.1 (2025-07-17)
 

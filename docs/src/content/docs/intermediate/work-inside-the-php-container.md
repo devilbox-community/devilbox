@@ -76,6 +76,25 @@ cd data/www/my-project
 dvl shell
 ```
 
+## Global Composer packages
+
+Composer's home directory (`/home/devilbox/.composer`) is mounted from
+`cfg/composer-X.Y/` on the host, where `X.Y` is the PHP version selected
+by `PHP_SERVER` in `.env`. Packages installed globally therefore survive
+`./dvl.sh down` / `docker compose down`:
+
+```bash
+composer global require laravel/installer
+laravel new my-app
+```
+
+Global binaries are found through `~/.composer/vendor/bin`, which is
+already part of `$PATH`.
+
+Each PHP version has its own directory, because global packages are
+resolved against the PHP version they were installed with. After
+switching `PHP_SERVER`, install the packages again for the new version.
+
 ## Magento workflow
 
 For Magento projects, prefer the DVL wrappers from the host:
